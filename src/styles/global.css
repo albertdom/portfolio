@@ -257,3 +257,122 @@ footer {
   .contact-item { gap: 12px; flex-wrap: wrap; }
   .contact-note { flex-basis: 100%; margin-left: 32px; }
 }
+
+/* ══ Tarjetas que llevan a su proyecto ══════════════════════════════
+   El nombre es el enlace y su ::after cubre toda la tarjeta; los enlaces
+   de fuera (Repo, Releases) quedan por encima y siguen funcionando. */
+.project-card { position: relative; }
+.project-card.wide { grid-column: 1 / -1; }
+
+.card-link { text-decoration: none; transition: color 0.15s; }
+.card-link::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit;
+}
+.project-card:hover .card-link { color: var(--accent); }
+.card-link:focus-visible { outline: none; }
+.project-card:has(.card-link:focus-visible) {
+  outline: 2px solid var(--accent); outline-offset: 3px;
+}
+.project-links { display: flex; gap: 18px; position: relative; z-index: 1; }
+
+/* ══ Página de proyecto ═════════════════════════════════════════════ */
+.project-page { padding: var(--s-56) 0 var(--s-80); }
+
+.back-link {
+  display: inline-block; font-size: 14px; color: var(--dim);
+  text-decoration: none; padding: 6px 0; margin-bottom: var(--s-40);
+  transition: color 0.15s;
+}
+.back-link:hover { color: var(--text); }
+
+.project-hero { margin-bottom: var(--s-40); }
+.project-hero-top {
+  display: flex; align-items: baseline; gap: var(--s-16); flex-wrap: wrap;
+  margin-bottom: var(--s-24);
+}
+/* El único sitio audaz de la página, como el nombre de la portada */
+.project-title {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 6.2vw, 58px);
+  font-weight: 500; line-height: 1.05; letter-spacing: -0.015em;
+  color: var(--text);
+}
+.project-lead {
+  font-size: clamp(17px, 2.3vw, 19px); color: var(--muted);
+  max-width: 58ch; line-height: 1.65;
+}
+
+/* Ficha: datos cortos en columnas, las tecnologías a todo el ancho */
+.project-facts {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-24) var(--s-32);
+  padding: var(--s-24) 0; margin-bottom: var(--s-56);
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+}
+.project-facts dt { font-size: 13px; font-weight: 600; color: var(--dim); margin-bottom: 6px; }
+.project-facts dd { font-size: 15px; color: var(--muted); line-height: 1.55; }
+.project-facts .fact-stack { grid-column: 1 / -1; }
+
+/* Recorrido: una secuencia real (cómo viaja un dato), por eso va numerada.
+   Una vía horizontal con un punto por paso; en móvil, vertical. */
+.flow { margin-bottom: var(--s-56); }
+.flow-title { font-size: 13px; font-weight: 600; color: var(--accent); margin-bottom: var(--s-24); }
+.flow-steps {
+  list-style: none; counter-reset: step;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--s-24); position: relative;
+}
+.flow-steps::before {
+  content: ''; position: absolute; left: 6px; right: 6px; top: 6px;
+  height: 1px; background: var(--accent-line);
+}
+.flow-steps li { counter-increment: step; position: relative; padding-top: var(--s-32); }
+.flow-steps li::before {
+  content: ''; position: absolute; left: 0; top: 0;
+  width: 13px; height: 13px; border-radius: 50%;
+  background: var(--bg); border: 1px solid var(--accent);
+}
+.flow-steps strong {
+  display: block; font-size: 15px; font-weight: 600; color: var(--text);
+  margin-bottom: 6px;
+}
+.flow-steps strong::before {
+  content: counter(step) ' '; color: var(--accent); font-variant-numeric: tabular-nums;
+}
+.flow-steps span { display: block; font-size: 14px; color: var(--dim); line-height: 1.6; }
+
+/* Texto largo */
+.prose { max-width: 66ch; }
+.prose h2 {
+  font-family: var(--font-display); font-size: 26px; font-weight: 500;
+  line-height: 1.25; letter-spacing: -0.01em; color: var(--text);
+  margin: var(--s-56) 0 var(--s-16);
+}
+.prose h2:first-child { margin-top: 0; }
+.prose p, .prose li { font-size: 16px; color: var(--muted); line-height: 1.75; }
+.prose p + p { margin-top: var(--s-16); }
+.prose ul { list-style: none; margin-top: var(--s-16); display: flex; flex-direction: column; gap: 10px; }
+.prose p + ul { margin-top: var(--s-16); }
+.prose ul + p { margin-top: var(--s-16); }
+.prose li { position: relative; padding-left: 20px; }
+.prose li::before {
+  content: ''; position: absolute; left: 2px; top: 0.75em;
+  width: 6px; height: 1px; background: var(--accent);
+}
+.prose strong { color: var(--text); font-weight: 600; }
+.prose a { color: var(--accent); }
+
+/* Siguiente proyecto: la misma tarjeta de la portada */
+.next-project { margin-top: var(--s-80); padding-top: var(--s-40); border-top: 1px solid var(--border); }
+.next-label { display: block; font-size: 13px; font-weight: 600; color: var(--dim); margin-bottom: var(--s-16); }
+
+@media (max-width: 768px) {
+  .project-page { padding: var(--s-40) 0 var(--s-56); }
+  .back-link { margin-bottom: var(--s-24); }
+  .project-facts { grid-template-columns: 1fr; gap: var(--s-16); }
+
+  .flow-steps { grid-template-columns: 1fr; gap: var(--s-24); }
+  .flow-steps::before { left: 6px; right: auto; top: 6px; bottom: 6px; width: 1px; height: auto; }
+  .flow-steps li { padding-top: 0; padding-left: var(--s-32); }
+
+  .prose h2 { font-size: 23px; margin-top: var(--s-40); }
+}

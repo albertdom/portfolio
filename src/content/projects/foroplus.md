@@ -1,18 +1,17 @@
 ---
 name: ForoPlus
 order: 1
-featured: true
 live: true
-status: { es: "En Google Play", ca: "A Google Play", en: "On Google Play" }
+status: { es: "Más de 500 usuarios", ca: "Més de 500 usuaris", en: "500+ users" }
 description:
   es: >-
-    Cliente Android no oficial para un foro de más de un millón de usuarios. Arquitectura propia "WebView-motor + interfaz 100 % nativa" en Kotlin, inmune a Cloudflare por diseño, con un sistema de auto-reparación de selectores determinista (sin LLM) y suite de tests con CI. Publicada en Google Play, con cientos de usuarios activos y una comunidad de testers que guía el roadmap.
+    Cliente Android no oficial para un foro de más de un millón de usuarios: un WebView invisible hace de motor y toda la interfaz es nativa en Kotlin. Repara solo sus selectores cuando el foro cambia el HTML, sin LLM, y tiene tests con CI. Lo usan más de 500 personas y una comunidad de más de 100 testers en Telegram guía el roadmap.
   ca: >-
-    Client Android no oficial per a un fòrum de més d'un milió d'usuaris. Arquitectura pròpia «WebView-motor + interfície 100 % nativa» en Kotlin, immune a Cloudflare per disseny, amb un sistema d'autoreparació de selectors determinista (sense LLM) i una suite de tests amb CI. Publicada a Google Play, amb centenars d'usuaris actius i una comunitat de testers que guia el full de ruta.
+    Client Android no oficial per a un fòrum de més d'un milió d'usuaris: un WebView invisible fa de motor i tota la interfície és nativa en Kotlin. Repara sol els seus selectors quan el fòrum canvia l'HTML, sense LLM, i té tests amb CI. El fan servir més de 500 persones i una comunitat de més de 100 testers a Telegram guia el full de ruta.
   en: >-
-    Unofficial Android client for a forum with over a million users. Custom "WebView-engine + 100% native UI" architecture in Kotlin, immune to Cloudflare by design, with a deterministic (LLM-free) selector self-healing system and a CI-backed test suite. Published on Google Play, with hundreds of active users and a testers community that drives the roadmap.
+    Unofficial Android client for a forum with over a million users: an invisible WebView acts as the engine and the whole UI is native Kotlin. It repairs its own selectors when the forum changes its HTML, without an LLM, and has a CI-backed test suite. Used by 500+ people, with a Telegram community of 100+ testers driving the roadmap.
 badges: [Kotlin, Android, WebView, "CI / Tests"]
 links:
   - { label: Repo, href: "https://github.com/neonforger/foroplus" }
-  - { label: Google Play, href: "https://play.google.com/store/apps/details?id=com.foroplus.app" }
+  - { label: { es: "Descargar APK", ca: "Descarregar APK", en: "Download APK" }, href: "https://github.com/neonforger/foroplus/releases" }
 ---

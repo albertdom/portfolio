@@ -1,6 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
-import { ui, pick, type Lang, type Localized } from '../i18n/ui';
+import { ui, pick, projectPath, type Lang, type Localized } from '../i18n/ui';
 
 interface Props {
   lang: Lang;
@@ -41,14 +41,14 @@ const loc = (value: string | Localized) => (typeof value === 'string' ? {} : { '
         <div>
           <p class="skill-group-label" data-i18n>{s.g2}</p>
           <div class="badges">
-            {['Python', 'FastAPI', 'Spring Boot', 'RAG'].map((b) => <span class="badge">{b}</span>)}
+            {['Python', 'C# / .NET', 'FastAPI', 'Spring Boot', 'Claude API', 'RAG'].map((b) => <span class="badge">{b}</span>)}
             <span class="badge" data-i18n>{s.mcp}</span>
           </div>
         </div>
         <div>
           <p class="skill-group-label" data-i18n>{s.g3}</p>
           <div class="badges">
-            {['React', 'React Native (Expo)', 'Inertia', 'Git', 'GitHub Actions'].map((b) => <span class="badge">{b}</span>)}
+            {['React', 'React Native (Expo)', 'Inertia', 'Docker', 'PostgreSQL', 'Git', 'GitHub Actions'].map((b) => <span class="badge">{b}</span>)}
             <span class="badge" data-i18n>{s.ovh}</span>
           </div>
         </div>
@@ -60,10 +60,11 @@ const loc = (value: string | Localized) => (typeof value === 'string' ? {} : { '
     <div class="container">
       <p class="section-label" data-i18n>{s.projectsLabel}</p>
       <div class="projects-grid">
-        {projects.map(({ data: p }) => (
-          <div class:list={['project-card', { featured: p.featured }]}>
+        {projects.map(({ id, data: p }) => (
+          <div class:list={['project-card', { featured: p.featured, wide: p.wide }]}>
             <div class="project-header">
-              <span class="project-name" {...loc(p.name)}>{pick(p.name, lang)}</span>
+              {/* El enlace del nombre cubre toda la tarjeta (ver .card-link en global.css). */}
+              <a href={projectPath(lang, id)} class="project-name card-link" {...loc(p.name)}>{pick(p.name, lang)}</a>
               <span class:list={['tag-status', { live: p.live }]} data-i18n>{p.status[lang]}</span>
             </div>
             <p class="project-desc" data-i18n>{p.description[lang]}</p>
@@ -72,13 +73,10 @@ const loc = (value: string | Localized) => (typeof value === 'string' ? {} : { '
                 {p.badges.map((b) => <span class="badge" {...loc(b)}>{pick(b, lang)}</span>)}
               </div>
               {p.closedSource && <span class="project-note" data-i18n>{s.closed}</span>}
-              {p.links.length === 1 && (
-                <a href={p.links[0].href} target="_blank" rel="noopener" class="project-link">{p.links[0].label}</a>
-              )}
-              {p.links.length > 1 && (
-                <div style="display:flex;gap:18px;">
+              {p.links.length > 0 && (
+                <div class="project-links">
                   {p.links.map((l) => (
-                    <a href={l.href} target="_blank" rel="noopener" class="project-link">{l.label}</a>
+                    <a href={l.href} target="_blank" rel="noopener" class="project-link" {...loc(l.label)}>{pick(l.label, lang)}</a>
                   ))}
                 </div>
               )}

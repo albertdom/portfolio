@@ -1,0 +1,25 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import ProjectPage from '../../../components/ProjectPage.astro';
+import { pick, projectPath } from '../../../i18n/ui';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.map((p) => ({ params: { slug: p.id } }));
+}
+
+const lang = 'ca';
+const { slug } = Astro.params;
+const project = await getEntry('projects', slug);
+const page = await getEntry('projectPages', `${lang}/${slug}`);
+const alternates = {
+  es: projectPath('es', slug),
+  ca: projectPath('ca', slug),
+  en: projectPath('en', slug),
+};
+---
+
+<Base lang={lang} alternates={alternates} title={`${pick(project!.data.name, lang)} — Albert Domènech`} description={page?.data.lead}>
+  <ProjectPage lang={lang} slug={slug} />
+</Base>

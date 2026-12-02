@@ -1,0 +1,93 @@
+---
+import { getCollection, getEntry, render } from 'astro:content';
+import { ui, pick, homePath, projectPath, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  slug: string;
+}
+
+const { lang, slug } = Astro.props;
+const s = ui[lang];
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const index = projects.findIndex((p) => p.id === slug);
+const p = projects[index].data;
+const next = projects[(index + 1) % projects.length];
+
+const page = await getEntry('projectPages', `${lang}/${slug}`);
+if (!page) throw new Error(`Falta la página ${lang}/${slug}.md en src/content/project-pages`);
+const { Content } = await render(page);
+const d = page.data;
+---
+
+<main class="project-page">
+  <div class="container">
+    <a href={`${homePath(lang)}#projects`} class="back-link" data-i18n>{s.allProjects}</a>
+
+    <header class="project-hero">
+      <div class="project-hero-top">
+        <h1 class="project-title" data-i18n>{pick(p.name, lang)}</h1>
+        <span class:list={['tag-status', { live: p.live }]} data-i18n>{p.status[lang]}</span>
+      </div>
+      <p class="project-lead" data-i18n>{d.lead}</p>
+    </header>
+
+    <dl class="project-facts">
+      <div>
+        <dt data-i18n>{s.factRole}</dt>
+        <dd>{d.role}</dd>
+      </div>
+      <div>
+        <dt data-i18n>{s.factPeriod}</dt>
+        <dd>{d.period}</dd>
+      </div>
+      <div>
+        <dt data-i18n>{s.factLinks}</dt>
+        <dd>
+          {p.links.length > 0 ? (
+            <span class="project-links">
+              {p.links.map((l) => (
+                <a href={l.href} target="_blank" rel="noopener" class="project-link">{pick(l.label, lang)}</a>
+              ))}
+            </span>
+          ) : (
+            <span class="project-note">{s.closed}</span>
+          )}
+        </dd>
+      </div>
+      <div class="fact-stack">
+        <dt data-i18n>{s.factStack}</dt>
+        <dd class="badges">{d.stack.map((b) => <span class="badge">{b}</span>)}</dd>
+      </div>
+    </dl>
+
+    {d.flow && (
+      <figure class="flow">
+        {d.flowTitle && <figcaption class="flow-title">{d.flowTitle}</figcaption>}
+        <ol class="flow-steps">
+          {d.flow.map((step) => (
+            <li>
+              <strong>{step.title}</strong>
+              <span>{step.text}</span>
+            </li>
+          ))}
+        </ol>
+      </figure>
+    )}
+
+    <div class="prose">
+      <Content />
+    </div>
+
+    <nav class="next-project" aria-label={s.nextProject}>
+      <span class="next-label" data-i18n>{s.nextProject}</span>
+      <div class="project-card">
+        <div class="project-header">
+          <a href={projectPath(lang, next.id)} class="project-name card-link">{pick(next.data.name, lang)}</a>
+          <span class:list={['tag-status', { live: next.data.live }]}>{next.data.status[lang]}</span>
+        </div>
+        <p class="project-desc">{next.data.description[lang]}</p>
+      </div>
+    </nav>
+  </div>
+</main>
